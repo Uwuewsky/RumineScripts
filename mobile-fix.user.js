@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Rumine Mobile Fix
-// @version      1.7
+// @version      1.8
 // @description  Скрипт для фикса мобильного форума ru-minecraft.ru
 // @author       Sab [https://ru-minecraft.ru/user/Sab/]
 // @match        https://ru-minecraft.ru/forum/showtopic-*
@@ -47,6 +47,18 @@
         word-wrap: anywhere;
     }
 
+    /* Жесткий лимит ширины на тело сообщения */
+    .msgText td > div {
+        max-width: 92vw;
+    }
+
+    /* Стили для [code] */
+    .msgText pre {
+        overflow: scroll;
+        padding: 5px 0;
+        border: 1px dashed gray;
+    }
+
     /* Всплывающие диалоговые окна зафиксированы на весь экран */
     .ui-dialog {
         width: 100vw !important;
@@ -71,12 +83,16 @@
     }
 
     ol.boxUserTrophies {
-        max-height: 80vh !important;
+        max-height: 85vh !important;
         overflow: auto;
     }
 
     #reputation_view_popup, #bullet_energy_emos div {
         height: 85vh !important;
+    }
+
+    ol.likeAllContent {
+        height: 80vh !important;
     }
 
     .reputation-user-info {

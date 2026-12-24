@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Rumine Convert to HTML-code
-// @version      1.0.1
+// @version      1.0.2
 // @description  Скрипт для конвертации крокозябр в html-код
 // @author       Sab [https://ru-minecraft.ru/user/Sab/]
 // @match        https://ru-minecraft.ru/forum/showtopic-*
@@ -16,7 +16,7 @@
 let bb_panel = document.body.querySelector("ol.bbcode_forum");
 let button = document.createElement("li");
 button.innerHTML = `<span
-                     title="Конвертировать Unicode "
+                     title="Конвертировать Unicode"
                      style="background-position: -260px 0 !important;">
                     </span>`;
 button.onclick = () => { convertMessage() };
@@ -26,7 +26,7 @@ function convertToNumericEntities(str) {
 
     if (!str) return str;
 
-    const punctuation = new Set(Array.from(".,!?;:()[]{}+-=_/\\…—–'\"<>&*…~°•¤_@#€$%^"));
+    const punctuation = new Set(Array.from(".,!?;:()[]{}+-=_|/\\…—–'\"<>&*…~°•¤_@#€$%^"));
     let result = "";
 
     for (const char of str) {
