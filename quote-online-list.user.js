@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Rumine Quote Online List
-// @version      1.0
+// @version      1.1
 // @description  Скрипт для цитирования списка онлайна одной кнопкой
 // @author       Sab [https://ru-minecraft.ru/user/Sab/]
 // @match        https://ru-minecraft.ru/forum/showtopic-*
@@ -18,6 +18,7 @@ let text_area = document.getElementById("text_msg");
 let online_list = document.body.querySelectorAll(".userClin > ul a");
 let online_count_block = document.body.querySelector(".userClin > p");
 let online_count = online_count_block.textContent;
+
 let button = document.createElement("a");
 button.textContent = "[Цитировать]";
 button.style.marginLeft = "20px";
@@ -25,7 +26,14 @@ button.style.cursor = "pointer";
 button.onclick = () => { quoteOnlineList() };
 online_count_block.insertAdjacentElement("beforeend", button);
 
-function quoteOnlineList() {
+let button1 = document.createElement("a");
+button1.textContent = "[Ссылки]";
+button1.style.marginLeft = "20px";
+button1.style.cursor = "pointer";
+button1.onclick = () => { quoteOnlineList(true) };
+online_count_block.insertAdjacentElement("beforeend", button1);
+
+function quoteOnlineList(add_links=false) {
     let result = ""
 
     for (let user of online_list) {
@@ -33,7 +41,11 @@ function quoteOnlineList() {
 	let u_str = `[color=${canvas.fillStyle}]${user.textContent}[/color]`;
 
 	if (user.querySelector("i")) {
-	    u_str = `[i]${u_str}[/i]`
+	    u_str = `[i]${u_str}[/i]`;
+	}
+
+	if (add_links) {
+	    u_str = `[url=${user.href}]${u_str}[/url]`;
 	}
 
 	result += u_str + ", "
